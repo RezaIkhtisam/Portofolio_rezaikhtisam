@@ -53,7 +53,7 @@ export const PORTFOLIO_DATA = {
     name: "REZA IKHTISAM",
     photoUrl: "/profile.jpeg",
     cvUrl: "https://drive.google.com/file/d/1IEqi28ibJvpVgtMHLiVEd6eZouXgm0tY/view?usp=sharing",
-    role: "Web Developer & Mahasiswa Teknik Informatika",
+    role: "Web, Mobile Developer & Mahasiswa Teknik Informatika",
     subrole: "Junior Web & Mobile Developer",
     status: {
       available: true,
@@ -64,9 +64,9 @@ export const PORTFOLIO_DATA = {
     hero: {
       greeting: "Hi, I'm",
       headline: "REZA IKHTISAM",
-      identity: "Web Developer · Mahasiswa Teknik Informatika",
+      identity: "Web & Mo Developer · Mahasiswa Teknik Informatika",
       tagline:
-        "Web Developer yang berfokus pada pengembangan aplikasi berbasis web yang fungsional, responsif, dan user-friendly menggunakan HTML, CSS, JavaScript, PHP, Laravel, dan MySQL.",
+        "Transforming creative ideas into innovative websites and mobile applications that make a difference.",
       ctaPrimary: "Lihat Projek & GitHub",
       ctaSecondary: "View CV",
     },
@@ -75,7 +75,7 @@ export const PORTFOLIO_DATA = {
       subheadline: "PROFIL SINGKAT & LATAR BELAKANG",
       lead: "Saya adalah seorang Web Developer yang memiliki kemampuan dalam membangun dan mengembangkan aplikasi berbasis web menggunakan HTML, CSS, JavaScript, PHP, dan MySQL.",
       paragraphs: [
-        "Memiliki pemahaman mengenai pengembangan Front-End dan Back-End, pengelolaan database, serta integrasi API. Saya terbiasa menggunakan berbagai tools pengembangan dan memanfaatkan teknologi untuk menciptakan aplikasi web yang fungsional, responsif, dan user-friendly.",
+        "Memiliki pemahaman mengenai pengembangan Front-End dan Back-End, pengelolaan database, serta integrasi API. Saya terbiasa menggunakan berbagai tools pengembangan dan memanfaatkan teknologi untuk menciptakan aplikasi web & Mobile yang fungsional, responsif, dan user-friendly.",
         "Memiliki semangat belajar yang tinggi, mampu memecahkan masalah secara terstruktur, serta selalu berusaha mengembangkan keterampilan di bidang teknologi web dan pengembangan aplikasi mobile.",
       ],
       education: {
