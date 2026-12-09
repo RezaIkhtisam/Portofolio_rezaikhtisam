@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PORTFOLIO_DATA, Project } from "@/data/portfolioData";
+import { PORTFOLIO_DATA, Project, ProjectScreenImage } from "@/data/portfolioData";
+import { withBasePath } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   ArrowUpRight,
@@ -12,9 +13,10 @@ import {
   FolderGit2,
   Layers,
   Monitor,
-  Smartphone,
   Server,
+  Smartphone,
   X,
+  ZoomIn,
 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -26,6 +28,7 @@ export function Projects() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("Semua");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeScreenIdx, setActiveScreenIdx] = useState<number>(0);
+  const [zoomedImage, setZoomedImage] = useState<ProjectScreenImage | null>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -54,14 +57,17 @@ export function Projects() {
     return () => ctx.revert();
   }, [activeFilter]);
 
-  // Close modal on Escape key
+  // Close lightbox or modal on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedProject(null);
+      if (e.key === "Escape") {
+        if (zoomedImage) setZoomedImage(null);
+        else setSelectedProject(null);
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [zoomedImage]);
 
   const filters: FilterOption[] = [
     "Semua",
@@ -78,6 +84,7 @@ export function Projects() {
   const openProjectModal = (project: Project) => {
     setSelectedProject(project);
     setActiveScreenIdx(0);
+    setZoomedImage(null);
   };
 
   const getProjectIcon = (group: Project["filterGroup"]) => {
@@ -244,7 +251,7 @@ export function Projects() {
                   </div>
                 </div>
 
-                {/* Right Side: Interactive Holographic Visual Card (Clickable to View Projek) */}
+                {/* Right Side: Cover Image Preview or Fallback Card */}
                 <div className="lg:col-span-5">
                   <div
                     onClick={() => openProjectModal(project)}
@@ -253,41 +260,79 @@ export function Projects() {
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") openProjectModal(project);
                     }}
-                    className="relative rounded-2xl bg-[#081226] border border-white/[0.08] p-6 aspect-[4/3] flex flex-col justify-between overflow-hidden group-hover:border-[#00F0FF]/50 transition-all cursor-pointer"
+                    className="relative rounded-2xl bg-[#081226] border border-white/[0.08] aspect-[4/3] flex flex-col justify-between overflow-hidden group-hover:border-[#00F0FF]/50 transition-all cursor-pointer"
                   >
-                    {/* Top Cyber Window Bar */}
-                    <div className="flex items-center justify-between text-xs font-mono text-[#747B8A] pb-3 border-b border-white/[0.06]">
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#00F0FF]" />
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#38BDF8]/60" />
-                        <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                      </div>
-                      <span className="text-[#00F0FF]">{project.filterGroup.toUpperCase()}</span>
-                    </div>
+                    {project.coverImage ? (
+                      <>
+                        {/* Full-bleed Preview Image */}
+                        <img
+                          src={withBasePath(project.coverImage)}
+                          alt={project.coverAlt || project.title}
+                          className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                        />
 
-                    {/* Central Futuristic Graphic */}
-                    <div className="my-auto flex flex-col items-center justify-center text-center p-4 space-y-4">
-                      <div className="w-16 h-16 rounded-2xl bg-[#030508] border border-[#00F0FF]/40 flex items-center justify-center text-[#00F0FF] group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(0,240,255,0.4)] transition-all duration-300">
-                        {getProjectIcon(project.filterGroup)}
-                      </div>
-                      <div>
-                        <span className="text-xs font-mono text-[#00F0FF] uppercase tracking-widest block mb-1">
-                          {project.githubUrl ? "GITHUB REPOSITORY READY" : "KLIK UNTUK VIEW PROJEK"}
-                        </span>
-                        <p className="text-sm font-semibold text-white">
-                          {project.title}
-                        </p>
-                      </div>
-                    </div>
+                        {/* Subtle Dark Gradient Overlay for Readability */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#030508]/90 via-[#030508]/20 to-[#030508]/45 pointer-events-none" />
 
-                    {/* Bottom Status */}
-                    <div className="flex items-center justify-between text-[11px] font-mono text-[#94A3B8] pt-3 border-t border-white/[0.06]">
-                      <span>{project.year}</span>
-                      <span className="text-[#00F0FF] flex items-center gap-1">
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>VIEW PROJEK</span>
-                      </span>
-                    </div>
+                        {/* Top Bar Overlay */}
+                        <div className="relative z-10 flex items-center justify-between text-[11px] font-mono px-5 pt-4">
+                          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#030508]/75 backdrop-blur-md border border-white/10">
+                            <div className="w-2 h-2 rounded-full bg-[#00F0FF]" />
+                            <span className="text-[#E0F2FE]">{project.filterGroup.toUpperCase()}</span>
+                          </div>
+                          <span className="px-2.5 py-1 rounded-full bg-[#030508]/75 backdrop-blur-md border border-[#00F0FF]/35 text-[#00F0FF]">
+                            PREVIEW
+                          </span>
+                        </div>
+
+                        {/* Bottom Bar Overlay */}
+                        <div className="relative z-10 flex items-center justify-between text-xs font-mono px-5 pb-4 pt-6">
+                          <span className="text-[#E0F2FE] font-semibold truncate pr-3 drop-shadow">
+                            {project.title}
+                          </span>
+                          <span className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00F0FF] text-[#030508] font-bold text-[11px] shadow-[0_0_15px_rgba(0,240,255,0.5)]">
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>VIEW PROJEK</span>
+                          </span>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="p-6 h-full flex flex-col justify-between">
+                        {/* Top Cyber Window Bar */}
+                        <div className="flex items-center justify-between text-xs font-mono text-[#747B8A] pb-3 border-b border-white/[0.06]">
+                          <div className="flex items-center gap-1.5">
+                            <div className="w-2.5 h-2.5 rounded-full bg-[#00F0FF]" />
+                            <div className="w-2.5 h-2.5 rounded-full bg-[#38BDF8]/60" />
+                            <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                          </div>
+                          <span className="text-[#00F0FF]">{project.filterGroup.toUpperCase()}</span>
+                        </div>
+
+                        {/* Central Futuristic Graphic */}
+                        <div className="my-auto flex flex-col items-center justify-center text-center p-4 space-y-4">
+                          <div className="w-16 h-16 rounded-2xl bg-[#030508] border border-[#00F0FF]/40 flex items-center justify-center text-[#00F0FF] group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(0,240,255,0.4)] transition-all duration-300">
+                            {getProjectIcon(project.filterGroup)}
+                          </div>
+                          <div>
+                            <span className="text-xs font-mono text-[#00F0FF] uppercase tracking-widest block mb-1">
+                              {project.githubUrl ? "GITHUB REPOSITORY READY" : "KLIK UNTUK VIEW PROJEK"}
+                            </span>
+                            <p className="text-sm font-semibold text-white">
+                              {project.title}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Bottom Status */}
+                        <div className="flex items-center justify-between text-[11px] font-mono text-[#94A3B8] pt-3 border-t border-white/[0.06]">
+                          <span>{project.year}</span>
+                          <span className="text-[#00F0FF] flex items-center gap-1">
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>VIEW PROJEK</span>
+                          </span>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -303,7 +348,7 @@ export function Projects() {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="relative w-full max-w-3xl rounded-3xl bg-[#060D1F] border border-[#00F0FF]/40 shadow-[0_0_60px_rgba(0,240,255,0.25)] overflow-hidden max-h-[90vh] flex flex-col"
+            className="relative w-full max-w-4xl rounded-3xl bg-[#060D1F] border border-[#00F0FF]/40 shadow-[0_0_60px_rgba(0,240,255,0.25)] overflow-hidden max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -358,10 +403,14 @@ export function Projects() {
                       selectedProject.previewScreens[activeScreenIdx] ||
                       selectedProject.previewScreens[0];
                     return (
-                      <div className="rounded-2xl bg-[#030508] border border-[#00F0FF]/30 p-6 space-y-4">
+                      <div className="rounded-2xl bg-[#030508] border border-[#00F0FF]/30 p-5 sm:p-6 space-y-4">
                         <div className="flex items-center justify-between text-[11px] font-mono text-[#00F0FF] pb-3 border-b border-white/10">
                           <span>{activeScreen.label}</span>
-                          <span>FITUR & ARSITEKTUR</span>
+                          <span>
+                            {activeScreen.images && activeScreen.images.length > 0
+                              ? "SCREENSHOT PROJEK"
+                              : "DETAIL SISTEM"}
+                          </span>
                         </div>
 
                         <h4 className="font-heading text-xl font-bold text-white">
@@ -371,6 +420,44 @@ export function Projects() {
                         <p className="text-sm text-[#94A3B8] leading-relaxed">
                           {activeScreen.description}
                         </p>
+
+                        {/* Render Screenshots ONLY when screen.images exists */}
+                        {activeScreen.images && activeScreen.images.length > 0 && (
+                          <div
+                            className={`grid gap-4 pt-2 ${
+                              activeScreen.images.length === 1
+                                ? "grid-cols-1"
+                                : activeScreen.images.length === 2
+                                ? "grid-cols-1 md:grid-cols-2"
+                                : "grid-cols-1 md:grid-cols-3"
+                            }`}
+                          >
+                            {activeScreen.images.map((img) => (
+                              <div
+                                key={img.src}
+                                onClick={() => setZoomedImage(img)}
+                                className="group/img relative rounded-xl bg-[#060D1F] border border-white/10 hover:border-[#00F0FF]/60 overflow-hidden cursor-zoom-in transition-all"
+                              >
+                                <div className="relative h-64 sm:h-72 w-full bg-[#050A14] flex items-center justify-center p-2">
+                                  <img
+                                    src={withBasePath(img.src)}
+                                    alt={img.caption}
+                                    className="max-h-full max-w-full object-contain rounded-md group-hover/img:scale-[1.02] transition-transform duration-300"
+                                  />
+                                  <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-[#030508]/80 border border-white/15 text-[#00F0FF] opacity-80 group-hover/img:opacity-100">
+                                    <ZoomIn className="w-3.5 h-3.5" />
+                                  </div>
+                                </div>
+                                <div className="px-3.5 py-2.5 border-t border-white/10 bg-[#081226]">
+                                  <span className="text-[11px] font-mono text-[#00F0FF] block">
+                                    {img.label}
+                                  </span>
+                                  <p className="text-xs text-[#E0F2FE] mt-0.5">{img.caption}</p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
 
                         <div className="flex flex-wrap gap-2 pt-2">
                           {activeScreen.badges.map((badge) => (
@@ -391,7 +478,7 @@ export function Projects() {
               {/* Highlights List */}
               <div className="space-y-2">
                 <span className="text-xs font-mono uppercase tracking-wider text-[#00F0FF] block">
-                  // Ringkasan Implementasi
+                  {"// Ringkasan Implementasi"}
                 </span>
                 {selectedProject.highlights.map((item, idx) => (
                   <div
@@ -442,6 +529,34 @@ export function Projects() {
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Fullscreen Lightbox for Zooming Screenshot */}
+      {zoomedImage && (
+        <div
+          className="fixed inset-0 z-[60] flex flex-col items-center justify-center p-4 sm:p-8 bg-[#030508]/95 backdrop-blur-lg"
+          onClick={() => setZoomedImage(null)}
+        >
+          <div className="w-full max-w-5xl flex items-center justify-between mb-3">
+            <div className="text-xs font-mono">
+              <span className="text-[#00F0FF] font-bold">{zoomedImage.label}</span>
+              <span className="text-[#94A3B8] ml-3">{zoomedImage.caption}</span>
+            </div>
+            <button
+              onClick={() => setZoomedImage(null)}
+              className="p-2 rounded-lg bg-white/10 hover:bg-[#00F0FF] hover:text-[#030508] text-white transition-colors cursor-pointer"
+              aria-label="Tutup zoom gambar"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <img
+            src={withBasePath(zoomedImage.src)}
+            alt={zoomedImage.caption}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[82vh] max-w-full object-contain rounded-xl border border-[#00F0FF]/40 shadow-[0_0_40px_rgba(0,240,255,0.2)]"
+          />
         </div>
       )}
     </section>

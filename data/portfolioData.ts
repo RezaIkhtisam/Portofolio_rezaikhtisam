@@ -1,8 +1,16 @@
+export interface ProjectScreenImage {
+  src: string;
+  label: string;
+  caption: string;
+  aspect?: "landscape" | "portrait";
+}
+
 export interface ProjectPreviewScreen {
   label: string;
   title: string;
   description: string;
   badges: string[];
+  images?: ProjectScreenImage[];
 }
 
 export interface Project {
@@ -15,6 +23,8 @@ export interface Project {
   description: string;
   highlights: string[];
   technologies: string[];
+  coverImage?: string;
+  coverAlt?: string;
   liveUrl?: string;
   githubUrl?: string;
   repoLabel?: string;
@@ -211,7 +221,7 @@ export const PORTFOLIO_DATA = {
     {
       id: "exp-03",
       title: "Projek Website Produk Digital",
-      organization: "Projek Laravel",
+      organization: "Projek Laravel (Wenvitation)",
       period: "Pengembangan Web",
       category: "Projek",
       description:
@@ -242,44 +252,106 @@ export const PORTFOLIO_DATA = {
   projects: [
     {
       id: "project-01",
-      title: "Website Produk Digital (Laravel)",
+      title: "Wenvitation — Website Produk Digital (Laravel)",
       category: "Web Developer · Laravel",
       filterGroup: "Web Developer",
       year: "Projek Laravel",
-      tagline: "Platform penjualan produk digital dengan autentikasi Google & Payment Gateway.",
+      tagline: "Platform undangan digital berbasis Laravel dengan autentikasi Google & Payment Gateway.",
       description:
-        "Website yang dibangun menggunakan framework Laravel bertema produk digital. Dilengkapi sistem login praktis menggunakan akun Google serta integrasi Payment Gateway untuk memproses pembayaran secara otomatis.",
+        "Website produk digital (Wenvitation) yang dibangun menggunakan framework Laravel. Dilengkapi halaman beranda responsif, katalog template undangan digital, sistem login akun Google, serta integrasi Payment Gateway Midtrans.",
       highlights: [
         "Dibangun dengan framework Laravel & manajemen database MySQL",
-        "Mendukung login menggunakan akun Google (OAuth)",
-        "Terintegrasi dengan Payment Gateway untuk checkout produk digital",
+        "Mendukung login menggunakan akun Google (Masuk dengan Google)",
+        "Terintegrasi dengan Payment Gateway (Midtrans: Virtual Account, Kartu, QRIS, E-Wallet)",
       ],
       technologies: ["Laravel", "PHP", "MySQL", "HTML/CSS", "JavaScript", "Google OAuth", "Payment Gateway"],
+      coverImage: "/images/wenvitation/Home.png",
+      coverAlt: "Tampilan Beranda Desktop Wenvitation",
       hasViewModal: true,
-      // Tambahkan liveUrl atau githubUrl di bawah jika sudah tersedia online:
-      // liveUrl: "https://domain-laravel-anda.com",
-      // githubUrl: "https://github.com/RezaIkhtisam/nama-repo-laravel",
       previewScreens: [
         {
-          label: "01 // Katalog Produk Digital",
-          title: "Etalase & Detail Produk Digital",
+          label: "Home",
+          title: "Halaman Beranda Desktop & Mobile (Home.png / Home1.png)",
           description:
-            "Tampilan halaman utama yang menampilkan daftar produk digital secara responsif dan user-friendly untuk memudahkan pengunjung memilih produk.",
-          badges: ["Laravel Blade", "Responsive UI", "MySQL Catalog"],
+            "Halaman utama Wenvitation menampilkan hero undangan digital, mockup preview undangan di smartphone, navigasi (Beranda, Paket Harga, Katalog Template, Artikel, FAQ, Fitur Unggulan, Dashboard), serta tampilan responsif di perangkat mobile lengkap dengan kategori undangan.",
+          badges: ["Home.png (Desktop)", "Home1.png (Mobile)", "Responsive UI"],
+          images: [
+            {
+              src: "/images/wenvitation/Home.png",
+              label: "Home.png",
+              caption: "Tampilan Beranda Desktop Wenvitation",
+              aspect: "landscape",
+            },
+            {
+              src: "/images/wenvitation/Home1.png",
+              label: "Home1.png",
+              caption: "Tampilan Beranda Mobile Responsif & Kategori Undangan",
+              aspect: "portrait",
+            },
+          ],
         },
         {
-          label: "02 // Autentikasi Pengguna",
-          title: "Login dengan Akun Google",
+          label: "Login",
+          title: "Halaman Autentikasi & Google Login (Login.png)",
           description:
-            "Pengguna dapat masuk dengan cepat tanpa registrasi manual yang rumit menggunakan integrasi login akun Google (OAuth).",
-          badges: ["Google OAuth", "Session Security", "User Account"],
+            "Halaman masuk pengguna dengan form Email & Password serta integrasi tombol Masuk dengan Google untuk akses cepat ke dashboard pengelolaan undangan digital.",
+          badges: ["Login.png", "Email & Password", "Masuk dengan Google"],
+          images: [
+            {
+              src: "/images/wenvitation/Login.png",
+              label: "Login.png",
+              caption: "Halaman Login dengan Email/Password & Opsi Masuk dengan Google",
+              aspect: "landscape",
+            },
+          ],
         },
         {
-          label: "03 // Checkout & Pembayaran",
-          title: "Integrasi Payment Gateway",
+          label: "Tamplate",
+          title: "Katalog Template & Preview Undangan (Tamplate.png / Tamplate1.png / Tamplate2.png)",
           description:
-            "Alur pembayaran otomatis yang terhubung dengan API Payment Gateway untuk memverifikasi transaksi pembelian produk digital.",
-          badges: ["Payment Gateway API", "Webhook Status", "Order History"],
+            "Katalog berbagai pilihan template undangan digital (Royal Elegance, Rustic Floral, Modern Glassmorphism, Satin Ivory Champagne, Sunda Luxe Estetik, Simple Elegan) beserta tampilan sampul undangan (Tamplate1.png) dan isi halaman undangan ketika dibuka (Tamplate2.png).",
+          badges: ["Tamplate.png", "Tamplate1.png", "Tamplate2.png"],
+          images: [
+            {
+              src: "/images/wenvitation/Tamplate.png",
+              label: "Tamplate.png",
+              caption: "Katalog Template Populer Wenvitation",
+              aspect: "landscape",
+            },
+            {
+              src: "/images/wenvitation/Tamplate1.png",
+              label: "Tamplate1.png",
+              caption: "Tampilan Cover Undangan Digital (Buka Undangan)",
+              aspect: "portrait",
+            },
+            {
+              src: "/images/wenvitation/Tamplate2.png",
+              label: "Tamplate2.png",
+              caption: "Tampilan Isi Undangan Digital & Pemutar Musik",
+              aspect: "portrait",
+            },
+          ],
+        },
+        {
+          label: "Pembayaran",
+          title: "Konfirmasi Pesanan & Payment Gateway Midtrans (Pembayaran1.png / Pembayaran2.png)",
+          description:
+            "Alur pemesanan paket Basic / Premium serta penentuan link domain undangan (Pembayaran1.png), dilanjutkan dengan pembayaran otomatis melalui Payment Gateway Midtrans yang mendukung Virtual Account bank, Kartu Kredit/Debit, ShopeePay QRIS, OVO, Dana, dan QRIS (Pembayaran2.png).",
+          badges: ["Pembayaran1.png", "Pembayaran2.png", "Midtrans Payment Gateway"],
+          images: [
+            {
+              src: "/images/wenvitation/Pembayaran1.png",
+              label: "Pembayaran1.png",
+              caption: "Konfirmasi Pesanan Template, Pilih Paket & Domain Undangan",
+              aspect: "landscape",
+            },
+            {
+              src: "/images/wenvitation/Pembayaran2.png",
+              label: "Pembayaran2.png",
+              caption: "Pembayaran Melalui Payment Gateway Midtrans",
+              aspect: "landscape",
+            },
+          ],
         },
       ],
       accentColor: "#00F0FF",
@@ -298,6 +370,8 @@ export const PORTFOLIO_DATA = {
         "Bagian dari portofolio keahlian Junior Mobile Developer",
       ],
       technologies: ["Mobile Development", "GitHub", "toko_ku"],
+      // Simpan foto projek mobile ke folder public/images/mobile/ lalu aktifkan baris di bawah ini:
+      // coverImage: "/images/mobile/nama-foto.png",
       githubUrl: "https://github.com/RezaIkhtisam/toko_ku",
       repoLabel: "RezaIkhtisam/toko_ku",
       hasViewModal: true,
@@ -306,7 +380,7 @@ export const PORTFOLIO_DATA = {
           label: "01 // Repositori GitHub",
           title: "RezaIkhtisam / toko_ku",
           description:
-            "Repositori kode sumber projek Mobile Developer. Klik tombol Buka GitHub untuk melihat struktur folder, commit, dan kode program secara langsung.",
+            "Repositori kode sumber projek Mobile Developer. Klik tombol Buka di GitHub untuk melihat struktur folder, commit, dan kode program secara langsung.",
           badges: ["GitHub Public Repo", "Mobile Developer", "toko_ku"],
         },
       ],
@@ -327,20 +401,23 @@ export const PORTFOLIO_DATA = {
         "Monitoring aktual barang agar tidak terjadi deviasi",
       ],
       technologies: ["Barcode System", "Inventory Tracking", "Stock Monitoring"],
+      coverImage: "/images/projects/barcode-warehouse.jpg",
+      coverAlt: "Pemindaian Barcode Stok Gudang",
       hasViewModal: true,
+      // Catatan: modal view projek ini sengaja tetap tulisan saja sesuai permintaan
       previewScreens: [
         {
           label: "01 // Pelabelan Stok",
-          title: "Generator & Identifikasi Barcode Gudang",
+          title: "Pembuatan & Identifikasi Barcode Gudang",
           description:
             "Pembuatan barcode untuk setiap item stok gudang guna mempercepat pencatatan dan meminimalisir kesalahan input manual.",
           badges: ["Barcode Labeling", "Warehouse Inventory"],
         },
         {
           label: "02 // Audit & Monitoring",
-          title: "Kontrol Barang Masuk, Keluar & Aktual",
+          title: "Monitoring Barang Masuk, Keluar & Aktual",
           description:
-            "Pemantauan selisih antara catatan sistem dan fisik barang di gudang agar stok tetap sinkron tanpa deviasi.",
+            "Pemantauan pergerakan barang masuk/keluar serta pencocokan dengan kondisi aktual barang di gudang agar tidak terjadi deviasi stok.",
           badges: ["In/Out Log", "Anti-Deviation Audit"],
         },
       ],
@@ -361,20 +438,23 @@ export const PORTFOLIO_DATA = {
         "Monitoring baterai server saat terjadi pemadaman listrik",
       ],
       technologies: ["Web Network Topology", "Server Uptime Monitoring", "Power Battery Monitoring"],
+      coverImage: "/images/projects/network-server.jpg",
+      coverAlt: "Infrastruktur Rak Server dan Jaringan Data Center",
       hasViewModal: true,
+      // Catatan: modal view projek ini sengaja tetap tulisan saja sesuai permintaan
       previewScreens: [
         {
           label: "01 // Topologi Web",
           title: "Perancangan Topologi Jaringan",
           description:
-            "Pemetaan rute dan koneksi jaringan menggunakan aplikasi web internal perusahaan di ICON+ Bandung.",
+            "Pemetaan rute dan koneksi jaringan menggunakan aplikasi web dari perusahaan di ICON+ Bandung.",
           badges: ["Network Topology", "Web Tooling"],
         },
         {
           label: "02 // Server & Baterai",
-          title: "Monitoring Uptime & Daya Cadangan",
+          title: "Monitoring Server & Baterai Pemadaman",
           description:
-            "Pemantauan status server dan kapasitas baterai cadangan ketika terjadi pemadaman listrik agar operasional tetap berjalan.",
+            "Pemantauan server agar tidak down dan pengecekan kondisi baterai server saat terjadi pemadaman listrik.",
           badges: ["Uptime Check", "Battery Backup Monitoring"],
         },
       ],
