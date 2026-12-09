@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
+import { withBasePath } from "@/lib/utils";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ArrowDown, ArrowUpRight, FileText, MapPin, Terminal, UserCheck, Zap } from "lucide-react";
 import { GithubIcon, InstagramIcon } from "@/components/ui/Icons";
@@ -176,7 +177,7 @@ export function Hero() {
             <div className="relative w-full h-full rounded-[22px] bg-[#060D1F] overflow-hidden">
               {PORTFOLIO_DATA.personal.photoUrl && !imgError ? (
                 <img
-                  src={PORTFOLIO_DATA.personal.photoUrl}
+                  src={withBasePath(PORTFOLIO_DATA.personal.photoUrl)}
                   alt={PORTFOLIO_DATA.personal.name}
                   onError={() => setImgError(true)}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
